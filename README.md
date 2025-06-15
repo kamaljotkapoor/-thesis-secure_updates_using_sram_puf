@@ -52,7 +52,7 @@ Below is short explanation of remaining files in the project folder.
          ├── CMakeLists                           #Component make file
          ├── path for bootloader_start.c in espidf.txt
          └── main 
-            ├── bootloader_start.c                 #bootloader file identifying stable Sram 
+            ├── bootloader_start.c                 #Custom bootloader file identifying stable Sram via(TMV)
             ├── CMakeLists.txt                     #Component make file
             ├── bootloader_hooks.h          
             └── ld
