@@ -36,7 +36,7 @@ Below is short explanation of remaining files in the project folder.
     │    └── firm_v1.bin                         #esp32 firmware version 1 binary 
     │    └── firm_v2.bin                         #esp32 firmware version 2 binary
     │    └── certs                                   #certificates for firmware verification   
-    │       └── esp32_app_signing_punlic_key.pem    #public key
+    │       └── esp32_app_signing_public_key.pem    #public key
     │       └── prvtkey.pem                         #private key
     │       └── servercert.pem                      #certificate
     │      
