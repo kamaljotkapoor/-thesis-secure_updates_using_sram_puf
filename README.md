@@ -1,9 +1,15 @@
 <<<<<<< HEAD
-# Hello World Example
+# Thesis- Secure Updates Using Sram Puf
 
-Starts a FreeRTOS task to print "Hello World".
+This project implements a secure Over-The-Air (OTA) update system for ESP32-S3 embedded devices, leveraging the unique characteristics of SRAM Physical Unclonable Functions (PUFs).
 
-(See the README.md file in the upper level 'examples' directory for more information about examples.)
+Key components and their functions include:
+
+Custom Bootloader (bootloader_start.c): This component is responsible for reading contiguous blocks of SRAM and applying a "Temporal Majority Voting (TMV)" process over multiple boot cycles to extract stable, unique device-specific data. This stable SRAM data is then stored in flash for future use, forming a "unique device fingerprint".
+PC-based OTA Server (ota_server_pc.c): This desktop application handles the server-side operations. It fetches the stable SRAM data (public helper data) from the ESP32, uses it for cryptographic key derivation, and then AES-256-CBC encrypts the firmware. Additionally, it digitally signs the firmware using a private key and pushes the encrypted and signed updates to the ESP32 over HTTPS.
+ESP32-S3 Firmware (ota_esp32_s3_decrypt_ver1(firm).c): Running on the ESP32, this firmware manages Wi-Fi connectivity (both Access Point and Station modes), a web server for relay control, and the secure OTA update logic. Crucially, it re-derives the AES decryption key using its local stable SRAM data and the public helper data received from the PC server. It also verifies the digital signature of the incoming firmware. The update is only successfully decrypted and applied if the derived keys match and the signature is valid, ensuring firmware authenticity and integrity tied to the device's unique SRAM PUF fingerprint.
+In essence, the system ensures that firmware updates are encrypted and authenticated specifically for each device using its inherent, unclonable characteristics derived from SRAM, providing a robust security mechanism against unauthorized updates.
+
 
 ## How to use example
 
