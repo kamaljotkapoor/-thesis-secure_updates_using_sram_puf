@@ -1,0 +1,2 @@
+source D:/secure_updates_using_sram_puf/build/bootloader/gdbinit/symbols
+source D:/secure_updates_using_sram_puf/build/bootloader/gdbinit/connect

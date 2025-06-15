@@ -1,0 +1,19 @@
+bootloader_start.c:
+
+....\secure_updates_using_sram_puf\subproject\main
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+ota_server_pc.c + keys(pc server):
+
+....\secure_updates_using_sram_puf\ota_server_pc + keys
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+ota_esp32_s3_decrypt_ver1(firm).c + ota_esp32_s3_decrypt_ver2(firm).c ESP32's[firmware + ota updates] + firmware binaries for both v1 and v2 + cert(cerificates)
+
+....\secure_updates_using_sram_puf\main
+
+....\secure_updates_using_sram_puf\main\certs
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

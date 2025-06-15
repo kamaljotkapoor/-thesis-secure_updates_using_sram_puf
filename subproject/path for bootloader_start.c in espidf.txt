@@ -1,0 +1,11 @@
+full path to bootloader_start.c:
+
+....\esp-idf\components\bootloader\subproject\main
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Place it in where esp-ifd installed : 
+
+......\esp-idf\components\bootloader\
+
+
+

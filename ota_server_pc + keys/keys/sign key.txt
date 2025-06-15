@@ -1,0 +1,28 @@
+private key  :
+
+openssl genrsa -out secure_boot_signing_key.pem 3072
+
+public out of private:
+
+openssl rsa -in secure_boot_signing_key.pem -pubout -out esp32_app_signing_public_key.pem
+
+
+
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+Generate the server's private key (prvtkey.pem):
+
+openssl genrsa -out prvtkey.pem 2048
+
+
+Generate the self-signed server certificate (servercert.pem):
+
+
+
+
+openssl req -new -x509 -key prvtkey.pem -out servercert.pem -days 365
+
+
+
+

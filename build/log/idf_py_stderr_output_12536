@@ -1,0 +1,2 @@
+Command: ninja all
+ninja: error: 'D:/hello_world/main/certs', needed by 'esp-idf/mbedtls/x509_crt_bundle', missing and no known rule to make it
