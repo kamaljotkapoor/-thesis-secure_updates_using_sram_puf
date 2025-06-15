@@ -30,28 +30,28 @@ Below is short explanation of remaining files in the project folder.
 ├── thesis-secure_updates_using_sram_puf                 
     ├── CMakeLists.txt                          #Component make file
     ├── main
-    │   ├── CMakeLists.txt                      #Component make file
-    │   ├── ota_esp32_s3_decrypt_ver1.c         #esp32 firmware version 1 c code       
-    │   └── ota_esp32_s3_decrypt_ver2.c         #esp32 firmware version 2 c code 
-        └── firm_v1.bin                         #esp32 firmware version 1 binary 
-        └── firm_v2.bin                         #esp32 firmware version 2 binary
-    ├── certs                                   #certificates for firmware verification   
-        └── esp32_app_signing_punlic_key.pem    #public key
-        └── prvtkey.pem                         #private key
-        └── servercert.pem                      #certificate
-          
-                    
+    │    ├── CMakeLists.txt                      #Component make file
+    │    └── ota_esp32_s3_decrypt_ver1.c         #esp32 firmware version 1 c code       
+    │    └── ota_esp32_s3_decrypt_ver2.c         #esp32 firmware version 2 c code 
+    │    └── firm_v1.bin                         #esp32 firmware version 1 binary 
+    │    └── firm_v2.bin                         #esp32 firmware version 2 binary
+    │    └── certs                                   #certificates for firmware verification   
+    │       └── esp32_app_signing_punlic_key.pem    #public key
+    │       └── prvtkey.pem                         #private key
+    │       └── servercert.pem                      #certificate
+    │      
+    │                
     │
     ├── ota_server_pc + keys
-       ├── ota_server_pc.c                        #pc server for ota updates
-       └──  keys                                #keys for firmware signing
-  
-
+    │   ├── ota_server_pc.c                        #pc server for ota updates
+    │   └──  keys                                #keys for firmware signing
+    │
+    │
     ├── subproject
          ├── components/micro-ecc
          ├── CMakeLists                           #Component make file
          ├── path for bootloader_start.c in espidf.txt
-         ├── main 
+         └── main 
             ├── bootloader_start.c                 #bootloader file identifying stable Sram 
             ├── CMakeLists.txt                     #Component make file
             ├── bootloader_hooks.h          
