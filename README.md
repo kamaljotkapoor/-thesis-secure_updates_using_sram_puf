@@ -9,6 +9,7 @@ This project implements a secure Over-The-Air (OTA) update system for ESP32-S3 e
 Follow detailed instructions provided specifically for this example. 
 
 Select the instructions depending on Espressif chip installed on your development board:
+***FOLLOW THE DOCCUMENTATION PROVIDED IN CODE ITSELF***
 
 - [ESP32 Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/stable/get-started/index.html)
 - [ESP32-S2 Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/get-started/index.html)
@@ -52,9 +53,9 @@ Below is short explanation of remaining files in the project folder.
          ├── path for bootloader_start.c in espidf.txt
          ├── main 
             ├── bootloader_start.c                 #bootloader file identifying stable Sram 
-    │       ├── CMakeLists.txt                     #Component make file
-    │       ├── bootloader_hooks.h          
-    │       └── ld
+            ├── CMakeLists.txt                     #Component make file
+            ├── bootloader_hooks.h          
+            └── ld
                          
 ```
 
