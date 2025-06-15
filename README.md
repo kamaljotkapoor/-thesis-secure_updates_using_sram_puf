@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Thesis- Secure Updates Using Sram Puf
 
 This project implements a secure Over-The-Air (OTA) update system for ESP32-S3 embedded devices, leveraging the unique characteristics of SRAM Physical Unclonable Functions (PUFs).
