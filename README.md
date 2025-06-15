@@ -3,13 +3,6 @@
 
 This project implements a secure Over-The-Air (OTA) update system for ESP32-S3 embedded devices, leveraging the unique characteristics of SRAM Physical Unclonable Functions (PUFs).
 
-Key components and their functions include:
-
-Custom Bootloader (bootloader_start.c): This component is responsible for reading contiguous blocks of SRAM and applying a "Temporal Majority Voting (TMV)" process over multiple boot cycles to extract stable, unique device-specific data. This stable SRAM data is then stored in flash for future use, forming a "unique device fingerprint".
-PC-based OTA Server (ota_server_pc.c): This desktop application handles the server-side operations. It fetches the stable SRAM data (public helper data) from the ESP32, uses it for cryptographic key derivation, and then AES-256-CBC encrypts the firmware. Additionally, it digitally signs the firmware using a private key and pushes the encrypted and signed updates to the ESP32 over HTTPS.
-ESP32-S3 Firmware (ota_esp32_s3_decrypt_ver1(firm).c): Running on the ESP32, this firmware manages Wi-Fi connectivity (both Access Point and Station modes), a web server for relay control, and the secure OTA update logic. Crucially, it re-derives the AES decryption key using its local stable SRAM data and the public helper data received from the PC server. It also verifies the digital signature of the incoming firmware. The update is only successfully decrypted and applied if the derived keys match and the signature is valid, ensuring firmware authenticity and integrity tied to the device's unique SRAM PUF fingerprint.
-In essence, the system ensures that firmware updates are encrypted and authenticated specifically for each device using its inherent, unclonable characteristics derived from SRAM, providing a robust security mechanism against unauthorized updates.
-
 
 ## How to use example
 
@@ -21,23 +14,48 @@ Select the instructions depending on Espressif chip installed on your developmen
 - [ESP32-S2 Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/get-started/index.html)
 
 
-## Example folder contents
+## Folder contents
 
-The project **hello_world** contains one source file in C language [hello_world_main.c](main/hello_world_main.c). The file is located in folder [main](main).
+The project **Secure updates using Sram Puf** contains one source file in C language [hello_world_main.c](main/hello_world_main.c). The file is located in folder [main](main).
 
 ESP-IDF projects are built using CMake. The project build configuration is contained in `CMakeLists.txt` files that provide set of directives and instructions describing the project's source files and targets (executable, library, or both). 
 
 Below is short explanation of remaining files in the project folder.
 
 ```
-├── CMakeLists.txt
-├── example_test.py            Python script used for automated example testing
-├── main
-│   ├── CMakeLists.txt
-│   ├── component.mk           Component make file
-│   └── hello_world_main.c
-├── Makefile                   Makefile used by legacy GNU Make
-└── README.md                  This is the file you are currently reading
+
+
+ 
+├── thesis-secure_updates_using_sram_puf                 
+    ├── CMakeLists.txt                      #Component make file
+    ├── main
+    │   ├── CMakeLists.txt                      #Component make file
+    │   ├── ota_esp32_s3_decrypt_ver1.c         #esp32 firmware version 1 c code       
+    │   └── ota_esp32_s3_decrypt_ver2.c         #esp32 firmware version 2 c code 
+        └── firm_v1.bin                         #esp32 firmware version 1 binary 
+        └── firm_v2.bin                         #esp32 firmware version 2 binary
+    ├── certs                                   #certificates for firmware verification   
+        └── esp32_app_signing_punlic_key.pem    #public key
+        └── prvtkey.pem                         #private key
+        └── servercert.pem                      #certificate
+          
+                    
+    │
+    ├── ota_server_pc + keys
+       ├── ota_server_pc                        #pc server for ota updates
+       └──  keys                                #keys for firmware signing
+  
+
+    ├── subproject
+         ├── components/micro-ecc
+         ├── CMakeLists                           #Component make file
+         ├── path for bootloader_start.c in espidf.txt
+         ├── main 
+            ├── bootloader_start.c                 #bootloader file identifying stable Sram 
+    │       ├── CMakeLists.txt                     #Component make file
+    │       ├── bootloader_hooks.h          
+    │       └── ld
+                         
 ```
 
 For more information on structure and contents of ESP-IDF projects, please refer to Section [Build System](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/build-system.html) of the ESP-IDF Programming Guide.
@@ -113,10 +131,21 @@ When you're ready to make this README your own, just edit this file and use the 
 Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
 ## Name
-Choose a self-explaining name for your project.
+Secure updates Using Sram Puf
 
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+
+Key components of this Secure Upates System to ESP32 S3 devkit C1 Wroom1 N8R2 and their functions include:
+
+
+Custom Bootloader (bootloader_start.c): This component is responsible for reading contiguous blocks of SRAM and applying a "Temporal Majority Voting (TMV)" process over multiple boot cycles to extract stable, unique device-specific data. This stable SRAM data is then stored in flash for future use, forming a "unique device fingerprint".
+
+PC-based OTA Server (ota_server_pc.c): This desktop application handles the server-side operations. It fetches the stable SRAM data (public helper data) from the ESP32, uses it for cryptographic key derivation, and then AES-256-CBC encrypts the firmware. Additionally, it digitally signs the firmware using a private key and pushes the encrypted and signed updates to the ESP32 over HTTPS.
+
+ESP32-S3 Firmware (ota_esp32_s3_decrypt_ver1(firm).c): Running on the ESP32, this firmware manages Wi-Fi connectivity (both Access Point and Station modes), a web server for relay control, and the secure OTA update logic. Crucially, it re-derives the AES decryption key using its local stable SRAM data and the public helper data received from the PC server. It also verifies the digital signature of the incoming firmware. The update is only successfully decrypted and applied if the derived keys match and the signature is valid, ensuring firmware authenticity and integrity tied to the device's unique SRAM PUF fingerprint.
+
+In essence, the system ensures that firmware updates are encrypted and authenticated specifically for each device using its inherent, unclonable characteristics derived from SRAM, providing a robust security mechanism against unauthorized updates.
+
 
 ## Badges
 On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
