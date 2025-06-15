@@ -43,7 +43,7 @@ Below is short explanation of remaining files in the project folder.
                     
     │
     ├── ota_server_pc + keys
-       ├── ota_server_pc                        #pc server for ota updates
+       ├── ota_server_pc.c                        #pc server for ota updates
        └──  keys                                #keys for firmware signing
   
 
