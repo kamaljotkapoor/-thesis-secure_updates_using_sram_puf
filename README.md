@@ -28,7 +28,7 @@ Below is short explanation of remaining files in the project folder.
 
  
 ├── thesis-secure_updates_using_sram_puf                 
-    ├── CMakeLists.txt                      #Component make file
+    ├── CMakeLists.txt                          #Component make file
     ├── main
     │   ├── CMakeLists.txt                      #Component make file
     │   ├── ota_esp32_s3_decrypt_ver1.c         #esp32 firmware version 1 c code       
