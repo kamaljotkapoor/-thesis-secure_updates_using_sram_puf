@@ -92,7 +92,7 @@
      "<!DOCTYPE html>\n" \
      "<html>\n" \
      "<head>\n" \
-     "<title>ESP32 Relay Control (Wifi Switches)</title>\n" \
+     "<title>ESP32 Relay Control for Wifi Switches</title>\n" \
      "<meta charset='utf-8'>\n" \
      "<meta name='viewport' content='width=device-width, initial-scale=1.0'>\n" \
      "<style>\n" \
@@ -151,7 +151,7 @@
      "</script>\n" \
      "</head>\n" \
      "<body>\n" \
-     "<h1>ESP32 Relay Control </h1>\n" \
+     "<h1>ESP32 Relay Control for Wifi Switches</h1>\n" \
      "<p>Current State: <span id='relayState'>Loading...</span></p>\n" \
      "<button onclick='toggleRelay(1)'>Toggle Switch 1</button>\n" \
      "<h1 style='margin-top: 30px;'>ESP32 Relay 2 Control</h1>\n" \
