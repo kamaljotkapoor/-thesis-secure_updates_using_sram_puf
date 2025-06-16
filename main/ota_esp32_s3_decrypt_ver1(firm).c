@@ -113,7 +113,7 @@
      "</script>"
      "</head>"
      "<body>"
-     "<h1>ESP32 Relay Control</h1>"
+     "<h1>ESP32 Relay Control (Wifi Switch)</h1>"
      "<p>Relay State: <span id='relayState'>OFF</span></p>"
      "<button onclick='toggleRelay()'>Toggle Relay</button>"
      "</body>"
