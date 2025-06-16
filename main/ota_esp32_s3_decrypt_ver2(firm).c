@@ -92,7 +92,7 @@
      "<!DOCTYPE html>\n" \
      "<html>\n" \
      "<head>\n" \
-     "<title>ESP32 Relay Control</title>\n" \
+     "<title>ESP32 Relay Control (Wifi Switches)</title>\n" \
      "<meta charset='utf-8'>\n" \
      "<meta name='viewport' content='width=device-width, initial-scale=1.0'>\n" \
      "<style>\n" \
@@ -151,12 +151,12 @@
      "</script>\n" \
      "</head>\n" \
      "<body>\n" \
-     "<h1>ESP32 Relay Control</h1>\n" \
+     "<h1>ESP32 Relay Control </h1>\n" \
      "<p>Current State: <span id='relayState'>Loading...</span></p>\n" \
-     "<button onclick='toggleRelay(1)'>Toggle Relay</button>\n" \
+     "<button onclick='toggleRelay(1)'>Toggle Switch 1</button>\n" \
      "<h1 style='margin-top: 30px;'>ESP32 Relay 2 Control</h1>\n" \
      "<p>Current State: <span id='relayState2'>Loading...</span></p>\n" \
-     "<button onclick='toggleRelay(2)'>Toggle Relay 2</button>\n" \
+     "<button onclick='toggleRelay(2)'>Toggle Switch 2</button>\n" \
      "<h1 style='margin-top: 30px;'>Master Control</h1>\n" \
      "<button onclick='killAllSwitches()' style='background-color: #dc3545;'>Kill All Switches (1 min)</button>\n" \
      "<p id='killStatus' style='font-size: 1em; color: #666; margin-top: 10px;'></p>\n" \
@@ -863,7 +863,7 @@ static bool load_relay_state(const char* key) {
      relay_state = !relay_state;
      gpio_set_level(RELAY_GPIO, relay_state);
      save_relay_state(relay_state, NVS_KEY_RELAY_1); // Save the new state to NVS
-     ESP_LOGI(TAG, "Relay toggled, Relay state: %s", relay_state ? "ON" : "OFF");
+     ESP_LOGI(TAG, "Relay toggled, Wifi Switch 1 state: %s", relay_state ? "ON" : "OFF");
      const char* resp_str = relay_state ? "ON" : "OFF";
      httpd_resp_set_hdr(req, "Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"); // Prevent caching
      httpd_resp_send(req, resp_str, HTTPD_RESP_USE_STRLEN);
@@ -875,7 +875,7 @@ static bool load_relay_state(const char* key) {
      relay_state_2 = !relay_state_2;
      gpio_set_level(RELAY_GPIO_2, relay_state_2);
      save_relay_state(relay_state_2, NVS_KEY_RELAY_2); // Save the new state to NVS
-     ESP_LOGI(TAG, "Relay 2 toggled, Relay 2 state: %s", relay_state_2 ? "ON" : "OFF");
+     ESP_LOGI(TAG, "Relay 2 toggled, Wifi Switch 2 state: %s", relay_state_2 ? "ON" : "OFF");
      const char* resp_str = relay_state_2 ? "ON" : "OFF";
      httpd_resp_set_hdr(req, "Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"); // Prevent caching
      httpd_resp_send(req, resp_str, HTTPD_RESP_USE_STRLEN);
