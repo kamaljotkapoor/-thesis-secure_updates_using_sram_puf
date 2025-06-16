@@ -5,7 +5,7 @@ This project implements a secure Over-The-Air (OTA) update system for ESP32-S3 e
 
 ## How to use example
 To run the correct firmware make sure to list the correct file name in CMakeLists in main eg. idf_component_register(SRCS  "ota_esp32_s3_decrypt_ver2(firm).c"
-***FOLLOW THE DOCCUMENTATION PROVIDED IN CODE ITSELF***
+***FOLLOW THE DOCUMENTATION PROVIDED IN CODE ITSELF***
 
 Follow detailed instructions provided specifically for this example. 
 
