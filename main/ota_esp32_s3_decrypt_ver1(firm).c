@@ -81,7 +81,7 @@
      "<!DOCTYPE html>"
      "<html>"
      "<head>"
-     "<title>ESP32 Relay Control</title>"
+     "<title>ESP32 Relay Control (Wifi Switch)</title>"
      "<meta charset='utf-8'>"
      "<meta name='viewport' content='width=device-width, initial-scale=1.0'>"
      "<style>"
@@ -788,7 +788,7 @@ static void AES_CBC_decrypt_buffer(const uint8_t *roundKeys,
  static esp_err_t switch_get_handler(httpd_req_t *req) {
      relay_state = !relay_state;
      gpio_set_level(RELAY_GPIO, relay_state);
-     ESP_LOGI(TAG, "Relay toggled, Relay state: %s", relay_state ? "ON" : "OFF");
+     ESP_LOGI(TAG, "Relay toggled, Wifi Switch state: %s", relay_state ? "ON" : "OFF");
      const char* resp_str = relay_state ? "ON" : "OFF";
      httpd_resp_send(req, resp_str, HTTPD_RESP_USE_STRLEN);
      return ESP_OK;
