@@ -23,11 +23,11 @@
  * - (Assumes PC server signs the plaintext firmware before encryption and sends the signature.)
  *
  * ********** TO USE ***********
- * Set the Definitions for Wi-Fi STA Mode & OTA @LINES: 115 -116 
+ * Set the Definitions for Wi-Fi STA Mode & OTA @LINES: 124 -125 
  * #define WIFI_STA_SSID     "Your Wi-Fi network SSID"
  * #define WIFI_STA_PASS     "Your Wi-Fi network password"
  *
- * Set the Definitions for Wi-Fi AP Mode (ESP32 switch) @LINES: 61-62
+ * Set the Definitions for Wi-Fi AP Mode (ESP32 switch) @LINES: 70-71
  * #define WIFI_AP_SSID      "ESP32_Switch_v1" (default values)
  *  #define WIFI_AP_PASS      "12345678" (default values)
  *
