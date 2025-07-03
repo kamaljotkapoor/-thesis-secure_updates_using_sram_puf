@@ -50,14 +50,16 @@ Below is short explanation of remaining files in the project folder.
     │
     │
     ├── subproject
-         ├── components/micro-ecc
-         ├── CMakeLists                           #Component make file
-         ├── path for bootloader_start.c in espidf.txt
-         └── main 
-            ├── bootloader_start.c                 #Custom bootloader file identifying stable Sram via(TMV)
-            ├── CMakeLists.txt                     #Component make file
-            ├── bootloader_hooks.h          
-            └── ld
+    │     ├── CMakeLists                           #Component make file
+    │     ├── components/micro-ecc                          
+    │     ├── path for bootloader_start.c in espidf.txt
+    │     └── main 
+    │        ├── bootloader_start.c                 #Custom bootloader file identifying stable Sram via(word baesd TMV)
+    │        ├── CMakeLists.txt                     #Component make file
+    │        ├── bootloader_hooks.h          
+    │        └── ld
+    ├── sram_extract.c                              #Sram Extraction Code Used for characterization
+    
                          
 ```
 
