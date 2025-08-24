@@ -1335,7 +1335,7 @@ void *handle_client(void *socket_desc) {
                 "</head>"
                 "<body>"
                 "<div class='container'>" 
-                "<h1>ESP32 Secure OTA Server (PC Side)</h1>"
+                "<h1>ESP32 Secure OTA Server</h1>"
 
                 "<h2>1. Upload SRAM Bits (from ESP32 /get_sram_data)</h2>"
                 "<form onsubmit='event.preventDefault();'>"
